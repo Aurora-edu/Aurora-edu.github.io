@@ -13,7 +13,7 @@ I'm a Fourth-year undergraduate student majoring in Mathematics and Physics at T
 Now I'm looking forward to 27fall phd positions.
 
 <div class="publication-section-heading">
-  <span class="publication-heading">Publications</span>
+  <span class="publication-heading">Selected Publications</span>
   <p>(*Equal Contribution, #Corresponding Author)</p>
 </div>
 
