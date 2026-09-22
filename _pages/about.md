@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-I'm a third-year undergraduate student majoring in Mathematics and Physics at Tsinghua University. My research interests lies in  ML/CV, including generative models, VLMs, Video Gen/World Model and training dynamics, ICL. I prefer the principles for understanding neural networks and building next-generation AI. 
+I'm a Fourth-year undergraduate student majoring in Mathematics and Physics at Tsinghua University. My research interests lies in  ML and CV, including Video Gen, World Model, embodied AI and training dynamics, In-Context-Learning. I prefer the principles for understanding neural networks and building next-generation AI. 
 
 Now I'm looking forward to 27fall phd positions.
 
