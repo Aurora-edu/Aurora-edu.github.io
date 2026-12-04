@@ -1,0 +1,25 @@
+training_arm,model,seed,test_condition,held_out_gate,demonstration_entry,demonstration_exit,query_entry,true_exit,preferred_candidate,right_minus_left_logit,p_right_among_two
+same-start training,Pythia-160M,71,read,24,left,right,left,right,right,3.7706298828125,0.977481229490342
+same-start training,Pythia-160M,71,transfer,24,left,right,right,left,left,-1.19793701171875,0.23184241393107277
+same-start training,Pythia-160M,83,read,24,left,right,left,right,right,5.11761474609375,0.994045375710998
+same-start training,Pythia-160M,83,transfer,24,left,right,right,left,left,-1.09014892578125,0.2515902357346371
+same-start training,Pythia-160M,101,read,24,left,right,left,right,right,5.82171630859375,0.9970462343914991
+same-start training,Pythia-160M,101,transfer,24,left,right,right,left,right,2.18170166015625,0.8985942370648746
+same-start training,iVideoGPT-138M,71,read,24,left,right,left,right,right,11.222320556640625,0.9999866278173306
+same-start training,iVideoGPT-138M,71,transfer,24,left,right,right,left,right,22.9168701171875,0.9999999998884859
+same-start training,iVideoGPT-138M,83,read,24,left,right,left,right,right,38.963287353515625,1.0
+same-start training,iVideoGPT-138M,83,transfer,24,left,right,right,left,right,16.70307159423828,0.9999999442880767
+same-start training,iVideoGPT-138M,101,read,24,left,right,left,right,right,18.105758666992188,0.9999999862984748
+same-start training,iVideoGPT-138M,101,transfer,24,left,right,right,left,right,18.57855224609375,0.9999999914604051
+switch-start training,Pythia-160M,71,read,24,left,right,left,right,right,3.214599609375,0.961380004979953
+switch-start training,Pythia-160M,71,transfer,24,left,right,right,left,left,-3.2110595703125,0.03875164621737624
+switch-start training,Pythia-160M,83,read,24,left,right,left,right,right,3.87982177734375,0.979763469583372
+switch-start training,Pythia-160M,83,transfer,24,left,right,right,left,left,-3.34759521484375,0.03397400026004136
+switch-start training,Pythia-160M,101,read,24,left,right,left,right,right,5.16412353515625,0.9943144381213413
+switch-start training,Pythia-160M,101,transfer,24,left,right,right,left,left,-3.93255615234375,0.01921699577713653
+switch-start training,iVideoGPT-138M,71,read,24,left,right,left,right,right,14.953788757324219,0.9999996796299417
+switch-start training,iVideoGPT-138M,71,transfer,24,left,right,right,left,left,-7.8895721435546875,0.0003744895335378918
+switch-start training,iVideoGPT-138M,83,read,24,left,right,left,right,right,25.713241577148438,0.9999999999931941
+switch-start training,iVideoGPT-138M,83,transfer,24,left,right,right,left,left,-19.703826904296875,2.7716392436582556e-09
+switch-start training,iVideoGPT-138M,101,read,24,left,right,left,right,right,12.69830322265625,0.9999969437023075
+switch-start training,iVideoGPT-138M,101,transfer,24,left,right,right,left,left,-3.5052719116210938,0.02916260056664539

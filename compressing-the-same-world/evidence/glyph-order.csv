@@ -1,0 +1,5 @@
+condition,clips,mean_classical_bytes,mean_lm_bytes,mean_saving_bytes,lower95,upper95
+intact,8,271.375,92.625,178.75,170.25,189.875
+wordorder,8,299.125,167.75,131.375,125.0,138.0
+letters,8,381.25,324.125,57.125,47.875,65.625
+shuffled,8,383.625,390.375,-6.75,-9.5,-4.5

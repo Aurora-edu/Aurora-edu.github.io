@@ -1,0 +1,157 @@
+experiment,source,model_or_series,condition,unit,mean,lower_95_if_available,upper_95_if_available
+sources,Text,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,35.42,,
+sources,Text,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,100.53,,
+sources,Text,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,100.85,,
+sources,Images,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,101.08,,
+sources,Images,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,94.77,,
+sources,Images,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,95.97,,
+sources,Speech,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,27.58,,
+sources,Speech,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,58.86,,
+sources,Speech,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,59.55,,
+sources,Natural video,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,97.94,,
+sources,Natural video,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,89.58,,
+sources,Natural video,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,89.85,,
+sources,Synthetic video,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,14.98,,
+sources,Synthetic video,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,67.05,,
+sources,Synthetic video,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,68.07,,
+sources,Random bytes,SmolLM2-1.7B (interleaved nibbles),64 × 2048 bytes,percent of raw,137.81,,
+sources,Random bytes,Wan-1.3B (grayscale VAE + exact residual),64 × 2048 bytes,percent of raw,107.67,,
+sources,Random bytes,Zstd (same VAE + exact residual),64 × 2048 bytes,percent of raw,108.13,,
+scale,DAVIS,Pythia,70m,percent of raw,89.90859985351562,86.89859390258789,92.8642463684082
+scale,DAVIS,Pythia,160m,percent of raw,86.13128662109375,83.0954360961914,89.10453796386719
+scale,DAVIS,Pythia,410m,percent of raw,80.49545288085938,77.58251190185547,83.37860107421875
+scale,DAVIS,Pythia,1b,percent of raw,79.24575805664062,76.30226135253906,82.14496612548828
+scale,DAVIS,Pythia,1.4b,percent of raw,78.38058471679688,75.36006927490234,81.36383056640625
+scale,DAVIS,Pythia,2.8b,percent of raw,77.08206176757812,74.04470443725586,80.07814407348633
+scale,DAVIS,Pythia,6.9b,percent of raw,76.7486572265625,73.69535446166992,79.77605819702148
+scale,DAVIS,Pythia,12b,percent of raw,76.75704956054688,73.70504379272461,79.78839874267578
+scale,UCF101,Pythia,70m,percent of raw,64.16015625,57.02789306640626,71.5057373046875
+scale,UCF101,Pythia,160m,percent of raw,61.090087890625,54.119720458984375,68.32290649414062
+scale,UCF101,Pythia,410m,percent of raw,55.6396484375,48.91349792480469,62.619171142578125
+scale,UCF101,Pythia,1b,percent of raw,54.5166015625,47.84828186035156,61.44111633300782
+scale,UCF101,Pythia,1.4b,percent of raw,54.052734375,47.357025146484375,60.9405517578125
+scale,UCF101,Pythia,2.8b,percent of raw,52.4505615234375,45.93193054199219,59.22248840332032
+scale,UCF101,Pythia,6.9b,percent of raw,52.1148681640625,45.660400390625,58.74694824218749
+scale,UCF101,Pythia,12b,percent of raw,52.2369384765625,45.75469970703125,58.990631103515625
+geometry-resolution,DAVIS,Pythia-160M,8,percent of raw,94.32373046875,91.13151550292969,97.393798828125
+geometry-resolution,DAVIS,Pythia-160M,16,percent of raw,86.7218017578125,83.69409561157227,89.70571517944336
+geometry-resolution,DAVIS,Pythia-160M,24,percent of raw,85.9375,83.05285983615452,88.68069118923611
+geometry-resolution,DAVIS,Pythia-160M,32,percent of raw,85.25447845458984,82.35835075378418,87.9768419265747
+geometry-resolution,DAVIS,Pythia-160M,48,percent of raw,82.03209771050348,79.08671485053169,84.79420344034831
+geometry-resolution,DAVIS,Pythia-160M,64,percent of raw,80.52525520324707,77.47708916664124,83.41657400131226
+geometry-resolution,DAVIS,Zstd-3,8,percent of raw,98.2025146484375,95.794677734375,100.39077758789062
+geometry-resolution,DAVIS,Zstd-3,16,percent of raw,88.77639770507812,86.30586624145508,91.11410140991211
+geometry-resolution,DAVIS,Zstd-3,24,percent of raw,86.44578721788194,83.92093234592014,88.83378770616319
+geometry-resolution,DAVIS,Zstd-3,32,percent of raw,85.77709197998047,83.2648229598999,88.16401481628418
+geometry-resolution,DAVIS,Zstd-3,48,percent of raw,83.59832763671875,80.81471972995334,86.2296994527181
+geometry-resolution,DAVIS,Zstd-3,64,percent of raw,83.45861434936523,80.57659864425659,86.15573287010193
+geometry-resolution,UCF101,Pythia-160M,8,percent of raw,66.46728515625,59.19189453125,73.974609375
+geometry-resolution,UCF101,Pythia-160M,16,percent of raw,61.6668701171875,54.66300964355469,68.93028259277344
+geometry-resolution,UCF101,Pythia-160M,24,percent of raw,68.46652560763889,62.84447564019097,74.11973741319444
+geometry-resolution,UCF101,Pythia-160M,32,percent of raw,71.84906005859375,66.23836517333984,77.79617309570312
+geometry-resolution,UCF101,Pythia-160M,48,percent of raw,77.33900282118054,71.88899570041234,82.90020412868923
+geometry-resolution,UCF101,Pythia-160M,64,percent of raw,75.13713836669922,69.70399856567383,80.66380500793457
+geometry-resolution,UCF101,Zstd-3,8,percent of raw,70.66650390625,61.95037841796875,79.38232421875
+geometry-resolution,UCF101,Zstd-3,16,percent of raw,61.2518310546875,53.39958190917969,69.26895141601562
+geometry-resolution,UCF101,Zstd-3,24,percent of raw,58.88129340277778,50.84754096137153,67.07651774088541
+geometry-resolution,UCF101,Zstd-3,32,percent of raw,58.0657958984375,50.05836486816406,66.32095336914062
+geometry-resolution,UCF101,Zstd-3,48,percent of raw,56.44056532118056,48.47502814398872,64.62188720703124
+geometry-resolution,UCF101,Zstd-3,64,percent of raw,55.88188171386719,48.014822006225586,64.03429508209229
+geometry-duration,DAVIS,Pythia-160M,1,percent of raw,107.18994140625,104.6630859375,109.60708618164062
+geometry-duration,DAVIS,Pythia-160M,2,percent of raw,97.10693359375,94.53125,99.54833984375
+geometry-duration,DAVIS,Pythia-160M,4,percent of raw,90.338134765625,87.5167465209961,93.11832427978516
+geometry-duration,DAVIS,Pythia-160M,8,percent of raw,86.7218017578125,83.69409561157227,89.70571517944336
+geometry-duration,DAVIS,Pythia-160M,12,percent of raw,87.41607666015625,84.38559214274089,90.3707758585612
+geometry-duration,DAVIS,Pythia-160M,17,percent of raw,87.21995634191177,84.16897044462317,90.12641457950369
+geometry-duration,DAVIS,Zstd-3,1,percent of raw,109.197998046875,108.148193359375,110.028076171875
+geometry-duration,DAVIS,Zstd-3,2,percent of raw,100.836181640625,99.20639038085938,102.288818359375
+geometry-duration,DAVIS,Zstd-3,4,percent of raw,93.4417724609375,91.24908447265625,95.4986572265625
+geometry-duration,DAVIS,Zstd-3,8,percent of raw,88.77639770507812,86.30586624145508,91.11410140991211
+geometry-duration,DAVIS,Zstd-3,12,percent of raw,87.26654052734375,84.60124969482423,89.7593307495117
+geometry-duration,DAVIS,Zstd-3,17,percent of raw,86.50440889246323,83.74697516946232,89.08548691693474
+geometry-duration,UCF101,Pythia-160M,1,percent of raw,102.8564453125,96.8994140625,108.8134765625
+geometry-duration,UCF101,Pythia-160M,2,percent of raw,81.54296875,76.18408203125,86.93878173828125
+geometry-duration,UCF101,Pythia-160M,4,percent of raw,66.63818359375,60.06439208984375,73.05923461914062
+geometry-duration,UCF101,Pythia-160M,8,percent of raw,61.6668701171875,54.66300964355469,68.93028259277344
+geometry-duration,UCF101,Pythia-160M,12,percent of raw,63.503011067708336,57.19395955403646,70.15431722005208
+geometry-duration,UCF101,Pythia-160M,17,percent of raw,62.91073069852941,56.78850959329044,69.34925752527573
+geometry-duration,UCF101,Zstd-3,1,percent of raw,99.8291015625,94.4329833984375,104.88342285156249
+geometry-duration,UCF101,Zstd-3,2,percent of raw,82.09228515625,75.57373046875,88.75732421875
+geometry-duration,UCF101,Zstd-3,4,percent of raw,67.39501953125,59.149169921875,75.29296875
+geometry-duration,UCF101,Zstd-3,8,percent of raw,61.2518310546875,53.39958190917969,69.26895141601562
+geometry-duration,UCF101,Zstd-3,12,percent of raw,59.159342447916664,51.641642252604164,66.9250996907552
+geometry-duration,UCF101,Zstd-3,17,percent of raw,57.085822610294116,49.40379423253676,65.05342371323529
+rgb-duration,UCF101,SmolLM2-1.7B,1,percent of raw,97.57283528645834,90.16587575276692,105.08279164632161
+rgb-duration,UCF101,SmolLM2-1.7B,5,percent of raw,97.03470865885417,89.55574035644531,104.59962463378906
+rgb-duration,UCF101,SmolLM2-1.7B,9,percent of raw,97.00554741753473,89.43028909188729,104.81921160662614
+rgb-duration,UCF101,SmolLM2-1.7B,13,percent of raw,97.00763408954327,89.31801233536159,104.93405953431741
+rgb-duration,UCF101,SmolLM2-1.7B,17,percent of raw,96.96251364315258,89.16589026357615,104.97061935125612
+rgb-duration,UCF101,Wan-1.3B,1,percent of raw,99.86419677734375,95.48235575358073,104.1977055867513
+rgb-duration,UCF101,Wan-1.3B,5,percent of raw,86.27034505208333,82.1464818318685,90.2613779703776
+rgb-duration,UCF101,Wan-1.3B,9,percent of raw,84.20992250795717,79.8764673868815,88.37797235559535
+rgb-duration,UCF101,Wan-1.3B,13,percent of raw,83.3536392603165,78.93841767922426,87.58782313420222
+rgb-duration,UCF101,Wan-1.3B,17,percent of raw,82.88430606617646,78.43377730425668,87.1957270304362
+rgb-duration,UCF101,FFV1,1,percent of raw,51.854960123697914,48.22634379069011,55.328381856282554
+rgb-duration,UCF101,FFV1,5,percent of raw,44.11834716796875,40.764183044433594,47.322715759277344
+rgb-duration,UCF101,FFV1,9,percent of raw,43.03198920355903,39.74107530381945,46.15547886601201
+rgb-duration,UCF101,FFV1,13,percent of raw,43.02782890124199,39.71150324894831,46.19988074669471
+rgb-duration,UCF101,FFV1,17,percent of raw,42.84679936427696,39.518762476304,46.03918187758502
+rgb-resolution,UCF101,SmolLM2-1.7B,16,percent of raw,103.47732843137254,91.62454044117646,115.33011642156862
+rgb-resolution,UCF101,SmolLM2-1.7B,32,percent of raw,101.13022748161765,88.82697610294117,113.43347886029412
+rgb-resolution,UCF101,SmolLM2-1.7B,48,percent of raw,98.38771446078432,86.33620983115468,110.43921909041396
+rgb-resolution,UCF101,SmolLM2-1.7B,64,percent of raw,96.94884057138479,86.11797257965686,107.77970856311273
+rgb-resolution,UCF101,SmolLM2-1.7B,128,percent of raw,90.64582375919117,81.16676480162377,100.12488271675859
+rgb-resolution,UCF101,Wan-1.3B,16,percent of raw,106.97954963235294,103.48881740196079,109.90349264705883
+rgb-resolution,UCF101,Wan-1.3B,32,percent of raw,96.64569929534315,89.41147748161765,101.4447380514706
+rgb-resolution,UCF101,Wan-1.3B,48,percent of raw,89.87332346132898,80.72065631808279,96.46650326797385
+rgb-resolution,UCF101,Wan-1.3B,64,percent of raw,86.35672774969363,76.15835152420343,94.06331380208334
+rgb-resolution,UCF101,Wan-1.3B,128,percent of raw,75.45812270220588,65.34190458409927,84.87100040211398
+rgb-resolution,UCF101,FFV1,16,percent of raw,77.9507506127451,64.49908088235294,86.51386335784314
+rgb-resolution,UCF101,FFV1,32,percent of raw,58.88241038602942,47.41928998161765,66.9021905637255
+rgb-resolution,UCF101,FFV1,48,percent of raw,49.81936785130719,39.850132761437905,56.47807734204793
+rgb-resolution,UCF101,FFV1,64,percent of raw,45.59469784007353,36.22053557751225,51.70192344515931
+rgb-resolution,UCF101,FFV1,128,percent of raw,34.260050455729164,27.097245758655028,39.41324271407782
+vision-llm_minus_vision_vlm,DAVIS video,Smol,8,percentage points saved,2.239990234375,0.9214782714843751,3.387451171875
+vision-llm_minus_vision_vlm,UCF101 video,Smol,8,percentage points saved,2.60009765625,1.8310546875,3.338623046875
+vision-llm_minus_vision_vlm,LibriSpeech audio,Smol,64,percentage points saved,-2.72369384765625,-3.03497314453125,-2.41241455078125
+vision-llm_minus_vision_vlm,DAVIS video,Qwen,8,percentage points saved,-0.567626953125,-1.776123046875,0.29296875
+vision-llm_minus_vision_vlm,UCF101 video,Qwen,8,percentage points saved,-2.1728515625,-4.986572265625,-0.494384765625
+vision-llm_minus_vision_vlm,LibriSpeech audio,Qwen,64,percentage points saved,0.25634765625,0.147247314453125,0.37078857421875
+vision-black_vlm_minus_vision_vlm,DAVIS video,Smol,8,percentage points saved,-0.0244140625,-0.13427734375,0.0732421875
+vision-black_vlm_minus_vision_vlm,UCF101 video,Smol,8,percentage points saved,-0.08544921875,-0.177001953125,0.03662109375
+vision-black_vlm_minus_vision_vlm,LibriSpeech audio,Smol,64,percentage points saved,0.11749267578125,0.095367431640625,0.141143798828125
+vision-black_vlm_minus_vision_vlm,DAVIS video,Qwen,8,percentage points saved,-0.18310546875,-0.3173828125,-0.048828125
+vision-black_vlm_minus_vision_vlm,UCF101 video,Qwen,8,percentage points saved,-0.274658203125,-0.445556640625,-0.140380859375
+vision-black_vlm_minus_vision_vlm,LibriSpeech audio,Qwen,64,percentage points saved,-0.032806396484375,-0.08087158203125,0.011444091796875
+robot sorting,UR3,Pythia-160M,"Initial strict comparison, 12 layouts",bits saved per query,-0.0186749903057257,,
+robot sorting,UR3,Pythia-160M,"Matched subset, ordinary comparison",bits saved per query,-0.008619458443961059,,
+robot sorting,UR3,Pythia-160M,"Matched subset, fixed last destination",bits saved per query,-0.11305288207528379,,
+robot sorting,UR3,SmolLM2-1.7B,"Initial strict comparison, 12 layouts",bits saved per query,0.4850228957322997,,
+robot sorting,UR3,SmolLM2-1.7B,"Matched subset, ordinary comparison",bits saved per query,0.4364605992878974,,
+robot sorting,UR3,SmolLM2-1.7B,"Matched subset, fixed last destination",bits saved per query,-0.00733073426731778,,
+robot sorting,UR3,Qwen3-4B,"Initial strict comparison, 12 layouts",bits saved per query,1.2603995992080286,,
+robot sorting,UR3,Qwen3-4B,"Matched subset, ordinary comparison",bits saved per query,1.2453182325036203,,
+robot sorting,UR3,Qwen3-4B,"Matched subset, fixed last destination",bits saved per query,0.12836828587479027,,
+robot sorting,UR3,iVideoGPT-138M,"Initial strict comparison, 12 layouts",bits saved per query,-0.06265410690556168,,
+robot sorting,UR3,iVideoGPT-138M,"Matched subset, ordinary comparison",bits saved per query,-0.2533720573203807,,
+robot sorting,UR3,iVideoGPT-138M,"Matched subset, fixed last destination",bits saved per query,-0.2742336807517147,,
+robot sorting,UR3,iVideoGPT-436M,"Initial strict comparison, 12 layouts",bits saved per query,0.07561038042752373,,
+robot sorting,UR3,iVideoGPT-436M,"Matched subset, ordinary comparison",bits saved per query,0.07000353631193756,,
+robot sorting,UR3,iVideoGPT-436M,"Matched subset, fixed last destination",bits saved per query,0.42393975893788094,,
+hand motion,HO-Cap,iVideoGPT-138M,"36 windows, 9 people",correct choice (%),41.358024691358025,24.074074074074073,56.79012345679012
+hand motion,HO-Cap,iVideoGPT-436M,"36 windows, 9 people",correct choice (%),32.098765432098766,14.814814814814813,49.382716049382715
+hand motion,HO-Cap,Optical flow,"36 windows, 9 people",correct choice (%),75.30864197530865,61.72839506172839,88.88888888888889
+scale forecast,DAVIS,log-linear forecast,6.9b,percent of raw,72.77087051554567,,
+scale forecast,DAVIS,power + floor forecast,6.9b,percent of raw,75.95055347398744,,
+scale forecast,DAVIS,log-linear forecast,12b,percent of raw,70.85030355616682,,
+scale forecast,DAVIS,power + floor forecast,12b,percent of raw,75.44621448813224,,
+scale forecast,UCF101,log-linear forecast,6.9b,percent of raw,48.68270215848774,,
+scale forecast,UCF101,power + floor forecast,6.9b,percent of raw,51.40510250396206,,
+scale forecast,UCF101,log-linear forecast,12b,percent of raw,46.93109283481816,,
+scale forecast,UCF101,power + floor forecast,12b,percent of raw,50.886117354237925,,
+scale baseline,DAVIS,Zstd,8 frames at 16 × 16,percent of raw,87.96844482421875,,
+scale baseline,DAVIS,LZMA2,8 frames at 16 × 16,percent of raw,81.7230224609375,,
+scale baseline,DAVIS,Frame differences + Zstd,8 frames at 16 × 16,percent of raw,75.89950561523438,,
+scale baseline,UCF101,Zstd,8 frames at 16 × 16,percent of raw,60.46142578125,,
+scale baseline,UCF101,LZMA2,8 frames at 16 × 16,percent of raw,54.00390625,,
+scale baseline,UCF101,Frame differences + Zstd,8 frames at 16 × 16,percent of raw,47.2198486328125,,

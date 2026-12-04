@@ -1,0 +1,10 @@
+study,measure,mean_bits_saved,ci95_lo,ci95_hi,baseline,intervention
+"same object, new entry",choice_bits,-13.319759065466576,-15.698777033485449,-10.922941125319895,iVideoGPT-138M,iVideoGPT-436M
+"same object, new entry",mass_bits,31.481502171492412,28.398642517908023,34.56201202238598,iVideoGPT-138M,iVideoGPT-436M
+"same object, new entry",target_bits,18.16174310602584,16.17057229115242,20.15289557790162,iVideoGPT-138M,iVideoGPT-436M
+collision speed,symbol outcome,5.571537305454115,4.4972504639431445,6.7232948403811355,Pythia-12B base,Pythia-12B matched symbolic adapter
+collision speed,symbol set,4.464528545244096,3.4305099821772815,5.574360662940047,Pythia-12B base,Pythia-12B matched symbolic adapter
+collision speed,symbol choice,1.1070087602100156,1.0665473256666564,1.1497338907836014,Pythia-12B base,Pythia-12B matched symbolic adapter
+collision speed,pixels outcome,-13.208889918026252,-32.11669782026959,-1.7698635412433037,Pythia-12B base,Pythia-12B matched symbolic adapter
+collision speed,pixels set,-12.885981019714317,-31.55700742943661,-1.6141946120310122,Pythia-12B base,Pythia-12B matched symbolic adapter
+collision speed,pixels choice,-0.32290889831192765,-0.7068617927369336,0.037925913975943075,Pythia-12B base,Pythia-12B matched symbolic adapter

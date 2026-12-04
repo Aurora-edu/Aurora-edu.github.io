@@ -1,0 +1,34 @@
+[
+  {
+    "source": {
+      "scene": 0,
+      "marker": "striped",
+      "fast": true,
+      "sha256": "927c3823d7ae1a1c2ab79458446bc983f58f8299455b59cb04083a64da54844c",
+      "history_sha256": "9963a1bf7bb3e83baca5ca6ac5850782ec55d7a849981fd1d03e66fc416ae357",
+      "target_sha256": "39b9bd46be1f6d5b02add76c4f420c788239791e7ab9eb542e12075119fb9937"
+    },
+    "input_prompt": "A sphere arriving from the left impacts a striped surface. Classify the outgoing ball speed as fast or slow. Answer:",
+    "answer": "fast",
+    "world": "A",
+    "adapter_seed": 1701,
+    "word_bits_saved": 2.9965007355177997,
+    "pixel_bits_saved": -5.84323576643375
+  },
+  {
+    "source": {
+      "scene": 1,
+      "marker": "striped",
+      "fast": true,
+      "sha256": "8ccf703f64125a6a4a21e1fd0bb808404a8a98ece9baeedbd4f9afba8c492b80",
+      "history_sha256": "1b038cb20e8fdb74927d0caf7b95e72784c7163fdf12b37abd5e8016eb3dc276",
+      "target_sha256": "da3bc7b632588f42f6b99ca63ff9b890b82e5667caf6531cbabd34afe00bf04c"
+    },
+    "input_prompt": "A sphere arriving from the left impacts a striped surface. Classify the outgoing ball speed as fast or slow. Answer:",
+    "answer": "fast",
+    "world": "A",
+    "adapter_seed": 1701,
+    "word_bits_saved": 2.9965007355177997,
+    "pixel_bits_saved": 7.3397703201405875
+  }
+]

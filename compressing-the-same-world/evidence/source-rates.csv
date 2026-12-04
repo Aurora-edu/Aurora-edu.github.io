@@ -1,0 +1,19 @@
+source,coder_and_interface,compressed_bytes_as_pct_of_raw
+text,SmolLM2-1.7B (interleaved nibbles),35.42
+images,SmolLM2-1.7B (interleaved nibbles),101.08
+speech,SmolLM2-1.7B (interleaved nibbles),27.58
+natural_video,SmolLM2-1.7B (interleaved nibbles),97.94
+synthetic_video,SmolLM2-1.7B (interleaved nibbles),14.98
+random,SmolLM2-1.7B (interleaved nibbles),137.81
+text,Wan-1.3B (grayscale VAE + exact residual),100.53
+images,Wan-1.3B (grayscale VAE + exact residual),94.77
+speech,Wan-1.3B (grayscale VAE + exact residual),58.86
+natural_video,Wan-1.3B (grayscale VAE + exact residual),89.58
+synthetic_video,Wan-1.3B (grayscale VAE + exact residual),67.05
+random,Wan-1.3B (grayscale VAE + exact residual),107.67
+text,Zstd (same VAE + exact residual),100.85
+images,Zstd (same VAE + exact residual),95.97
+speech,Zstd (same VAE + exact residual),59.55
+natural_video,Zstd (same VAE + exact residual),89.85
+synthetic_video,Zstd (same VAE + exact residual),68.07
+random,Zstd (same VAE + exact residual),108.13
