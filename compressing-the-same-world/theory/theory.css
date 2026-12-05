@@ -1,0 +1,108 @@
+.math-section {
+  padding-block: clamp(46px, 6vw, 87px);
+  background: #eef2ed;
+  border-top: 1px solid var(--line);
+}
+.math-section .topic { margin-bottom: 13px }
+.math-intro, .math-figures, .math-observations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 3.5vw, 52px);
+}
+.math-intro { align-items: end }
+.math-intro h2 {
+  font-size: clamp(2.4rem, 3.9vw, 4.25rem);
+  line-height: 1.06;
+  max-width: 15em;
+}
+.math-intro p, .math-observations p, .math-body p {
+  margin: 0;
+  color: #31484a;
+  line-height: 1.65;
+}
+.math-intro p { font-size: 1.06rem }
+.math-figures { margin: 25px 0 20px; gap: 17px }
+.math-figures figure {
+  background: #fffefa;
+  border: 1px solid #c5d3cb;
+  border-radius: 5px;
+  padding: clamp(14px, 1.9vw, 27px);
+}
+.math-figures figcaption {
+  font-weight: 650;
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  letter-spacing: -.015em;
+}
+.math-figures figure > p, .readout-key {
+  font-size: .87rem;
+  line-height: 1.5;
+  color: #4b5d5c;
+  margin: 7px 0 4px;
+}
+.math-figures img { display: block; width: 100%; height: auto; margin-top: 9px }
+.math-figures .choice-note { margin-bottom: 0 }
+.readout-key { display: flex; flex-wrap: wrap; gap: 5px 16px }
+.readout-key > span { display: inline-flex; align-items: center; gap: 7px }
+.readout-key i {
+  height: 9px;
+  width: 9px;
+  background: #006866;
+  border-radius: 50%;
+}
+.readout-key > span + span i {
+  background: #fffefa;
+  border-radius: 0;
+  border: 2px solid #a14625;
+  transform: rotate(45deg);
+}
+.math-observations { margin: 18px 0 25px; align-items: start }
+.math-observations strong { color: #134f4d }
+.math-folds { border-top: 1px solid #b5c8be }
+.math-folds details { border-bottom: 1px solid #b5c8be }
+.math-folds summary {
+  cursor: pointer;
+  padding: 14px 2px;
+  font-weight: 620;
+  color: #154e4c;
+}
+.math-folds summary:focus-visible { outline: 3px solid #ae4937; outline-offset: 2px }
+.math-folds summary::marker { font-size: .85em }
+.math-body { max-width: 80ch; padding: 1px 2px 18px }
+.math-body p + p { margin-top: 10px }
+.math-equation {
+  margin: 14px 0;
+  padding: 9px 15px;
+  border-left: 3px solid #407a76;
+  line-height: 1.65;
+  font: 1.25rem/1.65 Georgia, "Times New Roman", serif;
+  background: #f9faf5;
+}
+.math-equation sub { font-size: .74em }
+.math-body .matrix-scroll { background: #fffefa }
+.math-body .matrix th, .math-body .matrix td { text-align: right }
+.math-body .matrix th:first-child { text-align: left }
+@media (max-width: 820px) {
+  .math-intro, .math-observations { grid-template-columns: 1fr; gap: 12px }
+  .math-intro h2 { max-width: 21em }
+}
+@media (max-width: 700px) {
+  .math-figures { grid-template-columns: 1fr; gap: 12px }
+  .math-section { padding-block: 40px }
+  .math-intro h2 { font-size: 2.45rem }
+  .math-body .matrix { font-size: .85rem }
+  .math-body .matrix td, .math-body .matrix th { white-space: normal; padding: 8px 6px }
+  .math-equation { font-size: 1.07rem; padding: 8px 10px }
+}
+.math-figures figure > .information-equation {
+  color: #174c49;
+  font: 1.02rem/1.45 Georgia, "Times New Roman", serif;
+}
+@media (max-width: 400px) {
+  .math-body .matrix { font-size: .78rem }
+  .math-body .matrix th, .math-body .matrix td { padding: 7px 4px }
+  .math-body .matrix th { overflow-wrap: anywhere }
+}
+@media (max-width: 400px) {
+  .math-body .matrix thead th:nth-child(n+3) { white-space: nowrap }
+  .math-body .matrix tbody th { overflow-wrap: normal }
+}

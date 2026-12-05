@@ -16,10 +16,13 @@
   for (const link of languageLinks) link.addEventListener("click", event => {
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
+    const anchor = document.querySelector(":target");
+    const atAnchor = anchor && Math.abs(anchor.getBoundingClientRect().top) < 4;
     const url = new URL(link.href);
     url.hash = location.hash;
     history.pushState({}, "", url);
     updateLanguage();
+    if (atAnchor) requestAnimationFrame(() => anchor.scrollIntoView({ block: "start" }));
   });
   window.addEventListener("popstate", updateLanguage);
   updateLanguage();
