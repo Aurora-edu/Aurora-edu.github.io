@@ -11,3 +11,9 @@
 @media(max-width:850px){.packetaudit{grid-template-columns:1fr;gap:18px}.packetaudit .matrix td,.packetaudit .matrix th{padding:8px}}
 .gatefilm{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:7%;padding-block:clamp(32px,4.5vw,66px);border-block:1px solid var(--line)}.gatefilm h3{font:400 clamp(2.05rem,3.1vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0}.gatefilm p:not(.topic){font-size:1rem;line-height:1.6}.gatefilm .detail-note{font-size:.88rem!important}.gatefilm video{display:block;width:100%;height:auto;background:#192d33}.filmheads{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:7px;font-size:.83rem}.gatefilm .textlink{display:inline-block;margin-top:9px}
 @media(max-width:700px){.gatefilm{grid-template-columns:1fr;gap:16px}}
+
+.csw-citation{padding-block:3rem;scroll-margin-top:5rem}
+.csw-citation h2{margin:0}.csw-citation p{margin:.6rem 0 1rem}
+.csw-cite-tools{display:flex;align-items:center;gap:1rem;font-size:.9rem}
+.csw-cite-tools button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:.4rem;padding:.45rem .8rem;font:inherit;cursor:pointer}
+.csw-citation pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;background:#edece7;color:#222d29;border-radius:.5rem;padding:1rem;font-size:.9rem}

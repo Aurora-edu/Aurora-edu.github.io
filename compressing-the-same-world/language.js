@@ -27,3 +27,20 @@
   window.addEventListener("popstate", updateLanguage);
   updateLanguage();
 })();
+
+document.querySelector("#copy-citation")?.addEventListener("click", async () => {
+  const code = document.getElementById("project-bibtex");
+  const status = document.getElementById("citation-status");
+  const zh = document.documentElement.lang.startsWith("zh");
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    status.textContent = zh ? "已复制" : "Copied";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = zh ? "已选中条目，请使用系统复制命令。" : "Entry selected. Use your system copy command.";
+  }
+});
