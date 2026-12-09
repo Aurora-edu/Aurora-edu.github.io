@@ -1,0 +1,11 @@
+reference_pool,eligible_queries,people,model,contrast_positive_means_bits_saved,bits_per_visual_code,interval95_low,interval95_high,interval_method
+fixed_development_references,108,16,iVideoGPT-436M,own_advantage_vs_matched_initial,0.36972877888108946,0.245908578341737,0.49420741287237996,participant percentile bootstrap; references fixed
+fixed_development_references,108,16,iVideoGPT-436M,donor_final_matching_advantage,-0.004228242211149445,-0.0959184812243845,0.09135520400515103,participant percentile bootstrap; references fixed
+post_hoc_all_other_evaluation_people,105,16,iVideoGPT-436M,own_advantage_vs_matched_initial,0.45873430071421295,0.33051206204755856,0.5945689513548743,Bayesian bootstrap; shared participant weights for query and reference
+post_hoc_all_other_evaluation_people,105,16,iVideoGPT-436M,donor_final_matching_advantage,0.08176676741604184,0.028586124790455296,0.13612990546783654,Bayesian bootstrap; shared participant weights for query and reference
+post_hoc_all_other_evaluation_people,105,16,iVideoGPT-436M,own_advantage_vs_matched_final,0.3769675332981714,0.24066572870091157,0.5242655675177617,Bayesian bootstrap; shared participant weights for query and reference
+fixed_development_references,108,16,SmolLM2-1.7B,own_advantage_vs_matched_initial,-0.012339255095876986,-0.03196772002762596,0.006113500564424395,participant percentile bootstrap; references fixed
+fixed_development_references,108,16,SmolLM2-1.7B,donor_final_matching_advantage,-0.033424111767039605,-0.05442190158149909,-0.013575460494408794,participant percentile bootstrap; references fixed
+post_hoc_all_other_evaluation_people,105,16,SmolLM2-1.7B,own_advantage_vs_matched_initial,0.004429314133650209,-0.012324120323838474,0.021480828126412433,Bayesian bootstrap; shared participant weights for query and reference
+post_hoc_all_other_evaluation_people,105,16,SmolLM2-1.7B,donor_final_matching_advantage,-0.009249631170687032,-0.023020241390686955,0.0043530286488491126,Bayesian bootstrap; shared participant weights for query and reference
+post_hoc_all_other_evaluation_people,105,16,SmolLM2-1.7B,own_advantage_vs_matched_final,0.013678945304337243,-0.004717795771027819,0.030140284891261842,Bayesian bootstrap; shared participant weights for query and reference

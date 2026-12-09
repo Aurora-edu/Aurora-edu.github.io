@@ -1,0 +1,136 @@
+.bar .links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.bar .links a {
+  white-space: nowrap;
+}
+.introduction {
+  padding-bottom: 2.35rem;
+}
+.introduction h1 {
+  font-size: clamp(2.9rem, 7vw, 6rem);
+}
+.bodygrid nav a {
+  font-weight: 500;
+}
+.setup {
+  margin: 1.2rem 0 1.65rem;
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr;
+}
+.setup dt,
+.setup dd {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+  margin: 0;
+  line-height: 1.5;
+}
+.setup dt {
+  font-weight: 650;
+  color: var(--teal);
+  font-size: 0.92rem;
+  padding-right: 1rem;
+}
+.setup dd {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.metric {
+  background: #e8eee8;
+  color: #143b3c;
+  font: 500 1.05rem/1.55 var(--sans);
+  padding: 1rem 1.15rem;
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--teal);
+}
+.metric code,
+code {
+  font-size: 0.92em;
+}
+.tablebox table {
+  text-align: left;
+  min-width: 350px;
+}
+.tablebox td {
+  font: normal 0.95rem/1.5 var(--sans);
+}
+.tablebox th {
+  vertical-align: top;
+}
+.bar .wordmark {
+  font-weight: 600;
+}
+.fineprint {
+  font-size: 0.9rem;
+}
+.protocol-list {
+  padding-inline-start: 1.4rem;
+}
+.protocol-list li + li {
+  margin-top: 0.5rem;
+}
+.locale-zh {
+  --serif: "Instrument Serif", "Noto Serif CJK SC", "Songti SC", serif;
+}
+.locale-zh .introduction h1,
+.locale-zh h2,
+.locale-zh h3 {
+  letter-spacing: 0;
+}
+.locale-zh h2 {
+  font-size: clamp(1.7rem, 4.1vw, 2.6rem);
+  line-height: 1.2;
+}
+.locale-zh .kicker {
+  letter-spacing: 0.06em;
+}
+.locale-zh .introduction h1 {
+  line-height: 1.14;
+}
+.locale-zh .lead,
+.locale-zh article p,
+.locale-zh dd {
+  line-height: 1.78;
+}
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.bar .links span {
+  color: var(--line);
+}
+@media (max-width: 650px) {
+  .bar .links {
+    gap: 0.6rem;
+  }
+  .bar .links a {
+    font-size: 0.86rem;
+  }
+  .bar {
+    gap: 0.7rem;
+  }
+  .bar .wordmark {
+    max-width: 50%;
+  }
+  .setup {
+    grid-template-columns: minmax(5.2rem, 6.7rem) 1fr;
+  }
+  .setup dd {
+    font-size: 0.95rem;
+  }
+  .tablebox table {
+    min-width: 320px;
+  }
+  .files {
+    gap: 0.55rem 1rem;
+  }
+  article {
+    overflow-wrap: break-word;
+  }
+  .locale-zh .introduction {
+    padding-top: 3rem;
+  }
+}

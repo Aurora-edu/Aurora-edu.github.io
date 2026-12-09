@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>实验协议 · Compressing the Same World</title>
+    <meta
+      name="description"
+      content="我们用三个固定设置检验三个问题：跨模态的结构能否帮助还原字节，已揭晓的事件会改善哪种预测，一条规律能否用于新入口。"
+    />
+    <link rel="stylesheet" href="../../evidence/notes.css" />
+    <link rel="stylesheet" href="../protocol.css" />
+  </head>
+  <body class="locale-zh">
+    <a class="skip" href="#main">跳至实验协议</a>
+    <header>
+      <div class="bar">
+        <a class="wordmark" href="../../zh/">Compressing the Same World</a>
+        <div class="links">
+          <a href="../../zh/">项目主页</a><span aria-hidden="true">·</span
+          ><a lang="en" hreflang="en" href="../">English</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="introduction">
+        <h1>实验协议</h1>
+        <p class="lead">
+          我们用三个固定设置检验三个问题：跨模态的结构能否帮助还原字节，已揭晓的事件会改善哪种预测，一条规律能否用于新入口。
+        </p>
+      </div>
+      <div class="bodygrid">
+        <nav aria-label="本页目录">
+          <strong>本页目录</strong><a href="#units">预测怎样计分</a><a href="#files">还原同一批字节</a
+          ><a href="#history">预测下一个出口</a><a href="#transfer">把规则用到新入口</a
+          ><a href="#extensions">其他研究分别检验什么</a><a href="#registry">如何登记后续结果</a>
+        </nav>
+        <article>
+          <section id="units">
+            <h2>预测怎样计分</h2>
+            <p>
+              三个实验依次问：能否还原同一份文件，已知历史能省下多少预测成本，以及换个入口后会选哪个出口。对同一个事件，语言模型和视频模型通过不同的观察形式作答。每组比较都固定目标和计分方法。
+            </p>
+            <dl class="setup">
+              <dt>文件占比</dt>
+              <dd>
+                100 × 实际存储字节数 /
+                原始源数据字节数。计入文件头及精确还原所需的各条码流，数值越低，文件越小。
+              </dd>
+              <dt>原生预测成本</dt>
+              <dd>
+                <i>L</i> = −log₂ <i>p</i>(<i>x</i> | <i>h</i>)。<i>x</i> 是指定的位置词或一串视觉码，<i>h</i>
+                是作答时可用的历史。成本多 1 bit，表示模型给这一目标的概率减半。
+              </dd>
+              <dt>候选选择成本</dt>
+              <dd>
+                在预先指定的候选集合 <i>A</i> 中，成本为 −log₂ [<i>p</i>(<i>x</i> | <i>h</i>) / ∑<sub
+                  ><i>a</i>∈<i>A</i></sub
+                >
+                <i>p</i>(<i>a</i> |
+                <i>h</i>)]。视频侧每个出口只对应一个指定渲染，分数衡量模型在这几幅画面之间的偏好。
+              </dd>
+              <dt>正确率</dt>
+              <dd>
+                首选正确率统计最高分候选是否答对。按分布采样的期望正确率取正确候选的平均概率。课程干预用前者，规则信息分析用后者。
+              </dd>
+            </dl>
+          </section>
+          <section id="files">
+            <h2>还原同一批字节</h2>
+            <p>
+              各编码器接收完全相同的一串源字节。每个数据域有 16 个开发来源和另外 64
+              个留出测试来源。按域分别以页面、独立图像、说话人、录像序列、模拟种子或随机块分组。
+            </p>
+            <div
+              class="tablebox"
+              tabindex="0"
+              role="region"
+              aria-label="六类数据，每个来源均提供 2,048 字节。"
+            >
+              <table>
+                <caption>
+                  六类数据，每个来源均提供 2,048 字节。
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">来源</th>
+                    <th scope="col">数据集</th>
+                    <th scope="col">一块数据如何取得</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">文本</th>
+                    <td>enwik9</td>
+                    <td>每个维基百科页面取原始转储中一段对齐的 2,048 字节。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">图像</th>
+                    <td>Imagenette</td>
+                    <td>从十个类别的验证图像中，每张独立图像取一块 32 × 64 的灰度像素。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">语音</th>
+                    <td>LibriSpeech train-clean-100</td>
+                    <td>每位说话人取一个 2,048 采样点的片段。16 kHz 音频转成无符号 8 位采样值。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">自然视频</th>
+                    <td>DAVIS</td>
+                    <td>每个来源是一段独立序列。取采样后的前八帧，各缩成 16 × 16 灰度图。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">合成视频</th>
+                    <td>四种模拟运动</td>
+                    <td>匀速、加速、反弹和碰撞，每类 16 个测试种子。沿用 8 × 16 × 16 灰度布局。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">随机数据</th>
+                    <td>系统随机字节</td>
+                    <td>每组独立抽取 2,048 字节，解码端收到编码后的数据。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <dl class="setup">
+              <dt>编码</dt>
+              <dd>
+                SmolLM2-1.7B 把每个字节拆成连续两个四位数字预测。Wan-1.3B 把相同的 2,048 字节排成八张 16 × 16
+                灰度图，对末帧做重复填充后编码量化潜变量，同时存储精确回到原像素所需的残差。Zstd
+                对照沿用同一视频变换和残差，只替换潜变量的编码器。
+              </dd>
+              <dt>解码与计分</dt>
+              <dd>
+                每种方法在每个数据域把 64 块数据合成一个文件，再解码并逐字节核验。分母为 64 × 2,048 = 131,072
+                字节。编解码两端共享模型权重。百分比以预处理后的源字节为基准；原始
+                JPEG、音频容器或全分辨率录像各自有不同的文件大小。
+              </dd>
+            </dl>
+            <p>
+              <strong>结构对照。</strong
+              >另取八段合成屏幕录像，保持渲染器不变，分别打乱单词或字母顺序。SmolLM2-360M
+              与经典编码器共用实验者提供的可逆字形通道。每段录像分别比较完整文本与打乱文本的实际字节数。
+            </p>
+            <p class="files">
+              <a href="../byte-sources.csv">384 个源块的标识、位置和校验值</a
+              ><a href="../../evidence/source-rates.csv">文件占比</a
+              ><a href="../../figures/screen-recordings.csv">屏幕录像逐段结果</a>
+            </p>
+          </section>
+          <section id="history">
+            <h2>预测下一个出口</h2>
+            <p>
+              一个彩色物体从三个入口之一进入。同一段序列遵循一个从 0、1、2
+              等概率抽取的隐藏位移，出口等于（入口 + 位移）模 3。程序将轨迹画在 24 个 DAVIS 和 7 个 UVG
+              视频来源的静态背景上。语言和视频侧接受相同的路由事件，各有自己的观测接口。
+            </p>
+            <dl class="setup">
+              <dt>样本</dt>
+              <dd>
+                31 个背景 × 6 种端口重标号 × 3 个规则 = 558
+                条序列。每条序列有六个不同的“物体和入口”组合。主页历史结果累计前五次事件，落在 iVideoGPT 的 16
+                帧训练窗口内。这组测试背景曾用于早期实验。
+              </dd>
+              <dt>模型输入</dt>
+              <dd>
+                冻结的 Pythia-160M、SmolLM2-1.7B 和 Qwen3-4B 读物体与端口名称，预测一个位置词。冻结的
+                iVideoGPT-138M 和 -436M 读视觉码，预测指定出口对应的一张画面，共 16 个动态码。
+              </dd>
+              <dt>成对对照</dt>
+              <dd>
+                回答每一题时，先按保留此前事件的条件给真实结局打分，再按清空这些事件的条件给同一问题打分，评分后才揭晓真实出口。两侧均保留初始的公共上下文。
+              </dd>
+              <dt>汇总</dt>
+              <dd>
+                每个目标先求成本差，再对每条序列前五次事件求和，每个背景内平均 18 条序列。以 31
+                个背景为簇，在所有模型间同步重抽样。规则互信息分析用第 2 至第 5
+                次事件，固定背景、端口顺序和步次，只改变规则。
+              </dd>
+            </dl>
+            <div class="metric">
+              历史收益 = 清空历史时的成本 − 保留历史时的成本。正值表示节省
+              bit。两类模型的原生目标长度不同；只有在共同的三选一题上，候选选择成本才回答同一个问题。
+            </div>
+            <p>
+              另一组检查点对照也有 558
+              道题。它使用单个示范并改变入口，以每道题为单位计分。原生收益等于候选集合总概率的收益，加上在集合内选中真实成员的收益。可下载的算术编码文件存储出口标签，解码端共享问题和候选概率。
+            </p>
+            <p class="files">
+              <a href="../core-routing.zip" download>复算五个模型的主结果（数据与 Python 脚本）</a
+              ><a href="../../evidence/history-gains.csv">各模型历史收益</a
+              ><a href="../../theory/exit-information-reproduction.zip">规则信息的数据与代码</a
+              ><a href="../../paired/visual-backgrounds.csv">检查点对照逐背景结果</a
+              ><a href="../../figures/verified-exit-files.zip">已验证的条件出口码流</a>
+            </p>
+          </section>
+          <section id="transfer">
+            <h2>把规则用到新入口</h2>
+            <p>
+              这项任务只有左、右两侧。一扇门会让物体从进入的一侧离开，或从另一侧离开。给一个示范，再把入口换到对侧，此时重复示范出口和应用门的规则会给出不同答案。
+            </p>
+            <dl class="setup">
+              <dt>输入与选择</dt>
+              <dd>
+                Pythia-160M 读符号化的门标记和左右标签。iVideoGPT-138M 读包含门标记和运动物体的 64 × 64
+                画面。各模型通过各自的接口给两个出口打分。
+              </dd>
+              <dt>训练干预</dt>
+              <dd>
+                两个适配器课程均训练 1,200 步，每批 16 题，共用 71、83、101
+                三个训练种子。一种课程的示范题只用相同入口，另一种课程也包含换入口提问。两个课程都包含熟门事实。
+              </dd>
+              <dt>留出测试</dt>
+              <dd>
+                每个种子测试全部八个留出门标记（24–31），每扇门搭配两条规则、两个初始方向，共 32
+                道换入口题。每个身份都与两种规则搭配。三个种子合计对同一组 32 题设计完成 96 次评估。
+              </dd>
+              <dt>计分</dt>
+              <dd>
+                比较最后一个训练检查点的首选正确率。iVideoGPT 在两种课程下答对的换入口测试数依次为 2/96 和
+                96/96。
+              </dd>
+            </dl>
+            <p class="files">
+              <a href="../../case/gate-curriculum-scores.csv">各训练种子与课程的答对题数</a
+              ><a href="../../case/gate-24-predictions.csv">24 号门的逐项预测</a
+              ><a href="../../evidence/#transfer">训练课程详录</a>
+            </p>
+          </section>
+          <section id="extensions">
+            <h2>其他研究分别检验什么</h2>
+            <dl class="setup">
+              <dt>一个 bit 的复用</dt>
+              <dd>
+                两个可能的碰撞规则分别确定一组符号答案。固定 Pythia-12B
+                适配器，由外部贝叶斯解码器决定在看到答案后延续后验，还是逐题重新开始。前者测量联合码长，后者将反馈前各题的决策收益相加。这一说明性实验使用与二出口课程不同的数据和解码器。
+              </dd>
+              <dt>实拍检验</dt>
+              <dd>
+                机械臂分拣实验考察固定最近一次放置位置后示范的作用如何变化，匹配子集有 9 个布局、30
+                对比较。HO-Cap 在 9 位参与者的 12 段录像、36
+                个运动窗口上比较真实和备选后续。两项研究各有评分方法和独立统计单位。
+              </dd>
+              <dt>实拍厨房状态</dt>
+              <dd>
+                将 EPIC-KITCHENS 动作区间与 EPIC-STATES 独立标注的图像状态匹配，得到 16 人的 108 个事件。冻结
+                iVideoGPT 和 SmolLM2，给定一张较早画面，预测同一末帧的 16
+                个有损视觉码，报告每个视觉码的码长差。初始对照使用固定的开发参考片段；事后扩展到 105
+                个事件、2,836
+                对共享参与者与片段的查询和参考。平均时参与者等权，区间对查询人与参考人两端同步重抽。
+              </dd>
+              <dt>规模与几何</dt>
+              <dd>
+                结果图集在指定编码设置内改变参数量、分辨率、时长或视觉输入。同一组曲线内可逐点比较。64 段完整
+                RGB DAVIS 录像的原始分母与短灰度数据块不同。
+              </dd>
+            </dl>
+            <p class="files">
+              <a href="../../evidence/reuse.csv">规则复用随题数变化的数据</a
+              ><a href="../../evidence/#field">实拍实验对照</a
+              ><a href="../../evidence/#kitchen">厨房实拍设置与结果</a
+              ><a href="../../evidence/kitchen-state-controls.csv">厨房实拍对照数据（CSV）</a
+              ><a href="../../atlas/">规模与模态图集</a>
+            </p>
+          </section>
+          <section id="registry">
+            <h2>如何登记后续结果</h2>
+            <p>
+              协议表标明哪些观测可以放在同一项比较里。本页按已有实验档案回顾性整理，追溯每个设置实际采用的设计和彼此的差异。
+            </p>
+            <p>
+              历史实验的主比较以已存档的 558
+              条序列、前五次事件、原生与候选两种收益为基准。后续对照应注明改动了哪些字段。
+            </p>
+            <p>
+              <strong>原结果复算。</strong
+              >沿用保存的来源标识或种子、划分、输入变换、模型检查点、目标及候选、干预、指标、分母与分组方式。将原值与复算值并列。
+            </p>
+            <p>
+              <strong>新来源复核。</strong
+              >保持上述任务和评分定义，评分前登记新的独立来源组，再将新估计与原估计并列报告。
+            </p>
+            <p>
+              <strong>扩展与再分析。</strong
+              >改变生成任务、观察接口、预测目标、干预或评分单位时单列一行。后续实验可在计算分数前填写相同字段。用已有预测做再分析时，注明它来自哪组实验。
+            </p>
+            <p class="files"><a href="../experiments.csv">下载实验协议表（CSV）</a></p>
+          </section>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

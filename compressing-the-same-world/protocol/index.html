@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>Experimental protocol · Compressing the Same World</title>
+    <meta
+      name="description"
+      content="Three fixed settings test three questions. Can familiar structure help recover bytes across media? Which predictions benefit from past outcomes? Does a rule carry over to a new entrance?"
+    />
+    <link rel="stylesheet" href="../evidence/notes.css" />
+    <link rel="stylesheet" href="./protocol.css" />
+  </head>
+  <body class="locale-en">
+    <a class="skip" href="#main">Skip to protocol</a>
+    <header>
+      <div class="bar">
+        <a class="wordmark" href="../">Compressing the Same World</a>
+        <div class="links">
+          <a href="../">Project home</a><span aria-hidden="true">·</span
+          ><a lang="zh" hreflang="zh" href="zh/">中文</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="introduction">
+        <h1>Experimental protocol</h1>
+        <p class="lead">
+          Three fixed settings test three questions. Can familiar structure help recover bytes across media?
+          Which predictions benefit from past outcomes? Does a rule carry over to a new entrance?
+        </p>
+      </div>
+      <div class="bodygrid">
+        <nav aria-label="On this page">
+          <strong>On this page</strong><a href="#units">Scoring a prediction</a
+          ><a href="#files">Recover the same bytes</a><a href="#history">Predict the next exit</a
+          ><a href="#transfer">Apply a rule at a new entrance</a
+          ><a href="#extensions">Reading the supporting studies</a
+          ><a href="#registry">Comparing a new result</a>
+        </nav>
+        <article>
+          <section id="units">
+            <h2>Scoring a prediction</h2>
+            <p>
+              The experiments ask three questions about prediction. The first requires a lossless file, the
+              second scores an observed continuation, and the third checks which outcome the model chooses. A
+              language model and a video model can receive the same event through different observations.
+              Within each comparison we hold the target and scoring rule fixed.
+            </p>
+            <dl class="setup">
+              <dt>File rate</dt>
+              <dd>
+                100 × stored bytes / original source bytes. File headers and the streams needed for exact
+                recovery count toward the numerator. A lower percentage means a smaller file.
+              </dd>
+              <dt>Native cost</dt>
+              <dd>
+                <i>L</i> = −log₂ <i>p</i>(<i>x</i> | <i>h</i>). The target <i>x</i> is a particular word or
+                visual-token sequence and <i>h</i> is the available history. One extra bit means the model
+                assigned half as much probability to that target.
+              </dd>
+              <dt>Choice cost</dt>
+              <dd>
+                For a specified candidate menu <i>A</i>, the cost is −log₂ [<i>p</i>(<i>x</i> | <i>h</i>) /
+                ∑<sub><i>a</i>∈<i>A</i></sub> <i>p</i>(<i>a</i> | <i>h</i>)]. A visual menu contains one
+                rendered continuation per exit. The score asks which of those renders the model prefers.
+              </dd>
+              <dt>Accuracy</dt>
+              <dd>
+                A top-choice hit counts the highest-scoring candidate. Expected sampled accuracy averages the
+                probability assigned to the correct candidate. The curriculum experiment uses the first
+                measure; the rule-information analysis uses the second.
+              </dd>
+            </dl>
+          </section>
+          <section id="files">
+            <h2>Recover the same bytes</h2>
+            <p>
+              Each method receives exactly the same canonical bytes. The held-out comparison has 64 source
+              groups per domain, separate from 16 development groups. A held-out group is a page, source
+              image, speaker, video sequence, simulation seed or random block.
+            </p>
+            <div
+              class="tablebox"
+              tabindex="0"
+              role="region"
+              aria-label="Six domains, one source unit of 2,048 bytes."
+            >
+              <table>
+                <caption>
+                  Six domains, one source unit of 2,048 bytes.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Source</th>
+                    <th scope="col">Dataset</th>
+                    <th scope="col">How one block is made</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Text</th>
+                    <td>enwik9</td>
+                    <td>One aligned 2,048-byte span per Wikipedia page, from the original dump bytes.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Images</th>
+                    <td>Imagenette</td>
+                    <td>One grayscale 32 × 64 crop per validation image, across ten classes.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Speech</th>
+                    <td>LibriSpeech train-clean-100</td>
+                    <td>
+                      One 2,048-sample block per speaker, 16 kHz audio converted to unsigned 8-bit samples.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Natural video</th>
+                    <td>DAVIS</td>
+                    <td>
+                      One sequence per group. The first eight sampled frames give eight grayscale images of 16
+                      × 16 pixels.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Synthetic video</th>
+                    <td>Four simulated motions</td>
+                    <td>
+                      Uniform, accelerated, bouncing and colliding objects. The same 8 × 16 × 16 grayscale
+                      layout, with 16 test seeds per motion.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Random</th>
+                    <td>OS-generated bytes</td>
+                    <td>One 2,048-byte draw per group. The decoder receives the coded data.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <dl class="setup">
+              <dt>Encode</dt>
+              <dd>
+                SmolLM2-1.7B predicts each byte as two consecutive four-bit digits. Wan-1.3B reshapes the same
+                2,048 bytes into eight 16 × 16 grayscale frames, pads the last frame for its encoder and codes
+                the quantized latent. The file also carries the exact pixel residual. The Zstd control uses
+                the same video transform and residual with a different latent coder.
+              </dd>
+              <dt>Decode and score</dt>
+              <dd>
+                For each domain and method, aggregate 64 blocks into one file and decode back to the source
+                bytes. The denominator is 64 × 2,048 = 131,072 bytes. Encoder and decoder share model weights.
+                Percentages refer to the prepared blocks; source JPEGs, audio containers and full-resolution
+                footage have different sizes.
+              </dd>
+            </dl>
+            <p>
+              <strong>Structure control.</strong> Eight additional synthetic screen recordings test whether
+              the text benefit survives changes in word and letter order. SmolLM2-360M and a classical coder
+              both receive the supplied, reversible glyph channel. Compare actual bytes per clip for intact
+              and shuffled text with the renderer fixed.
+            </p>
+            <p class="files">
+              <a href="./byte-sources.csv">384 block IDs, locators and checksums</a
+              ><a href="../evidence/source-rates.csv">File rates</a
+              ><a href="../figures/screen-recordings.csv">Screen recordings, by clip</a>
+            </p>
+          </section>
+          <section id="history">
+            <h2>Predict the next exit</h2>
+            <p>
+              A colored shape enters one of three ports. One hidden shift, drawn uniformly from {0, 1, 2},
+              maps every entrance in the episode to (entrance + shift) mod 3. The routes are rendered on still
+              backgrounds from 24 DAVIS and seven UVG sequences. The two model families observe the same route
+              through different interfaces.
+            </p>
+            <dl class="setup">
+              <dt>Cases</dt>
+              <dd>
+                31 backgrounds × six port relabelings × three hidden rules = 558 sequences. Each has six
+                distinct object–entrance pairs. The headline history result scores the first five events,
+                within iVideoGPT’s 16-frame training window. These test scenes were used in earlier
+                experiments.
+              </dd>
+              <dt>Model inputs</dt>
+              <dd>
+                Frozen Pythia-160M, SmolLM2-1.7B and Qwen3-4B read object and port names and predict a
+                location word. Frozen iVideoGPT-138M and -436M see visual tokens and predict one specified
+                output frame represented by 16 dynamic codes.
+              </dd>
+              <dt>Paired change</dt>
+              <dd>
+                Before each answer, score the true outcome with previous events retained, then score the same
+                question with those events removed. Only after scoring is the true exit revealed. Both runs
+                retain their common initial context.
+              </dd>
+              <dt>Aggregation</dt>
+              <dd>
+                Compute the cost difference for each target, sum the first five events in each sequence, then
+                average the 18 sequences for each background. Uncertainty is estimated by jointly resampling
+                the 31 backgrounds. For rule information use events 2–5, holding background, port order and
+                step fixed while varying the rule.
+              </dd>
+            </dl>
+            <div class="metric">
+              History gain = cost with reset history − cost with retained history. A positive value is a
+              saving. Native gains use different target lengths across model families. Both families answer
+              the same three-way question using the conditional choice cost.
+            </div>
+            <p>
+              A separate checkpoint comparison scores 558 single-demonstration questions involving a new
+              entrance. Its unit is one question. In that comparison, native gain equals the gain in
+              probability mass on the three candidates plus the gain within the menu. The downloadable
+              arithmetic-coded streams represent exit labels with shared candidate probabilities and queries.
+            </p>
+            <p class="files">
+              <a href="./core-routing.zip" download>Recompute the five-model comparison (data + Python)</a
+              ><a href="../evidence/history-gains.csv">History gains</a
+              ><a href="../theory/exit-information-reproduction.zip">Rule information, data and code</a
+              ><a href="../paired/visual-backgrounds.csv">Checkpoint results by background</a
+              ><a href="../figures/verified-exit-files.zip">Verified conditional exit files</a>
+            </p>
+          </section>
+          <section id="transfer">
+            <h2>Apply a rule at a new entrance</h2>
+            <p>
+              This task has two sides. A gate either preserves the entrance side or flips it. After one
+              demonstration the model receives the same gate at a new entrance. Repeating the demonstrated
+              exit and applying its rule now lead to different answers.
+            </p>
+            <dl class="setup">
+              <dt>Inputs and choice</dt>
+              <dd>
+                Pythia-160M receives a symbolic gate identity and side labels. iVideoGPT-138M receives 64 × 64
+                frames with a gate badge and a moving object. Each model scores the two possible exits through
+                its own interface.
+              </dd>
+              <dt>Controlled training</dt>
+              <dd>
+                Compare two adapter curricula over 1,200 updates, with the same batch size of 16 and the same
+                three training seeds (71, 83, 101). One uses same-start demonstrations only; the other also
+                includes changed starts. Familiar gate facts appear in both.
+              </dd>
+              <dt>Held-out test</dt>
+              <dd>
+                For each seed, evaluate all eight held-out gate identities (24–31) under two rules and two
+                initial sides, giving 32 changed-start trials. The same identities appear with both rules.
+                Across seeds this makes 96 evaluations of the same 32-question design.
+              </dd>
+              <dt>Score</dt>
+              <dd>
+                Report top-choice accuracy at the final checkpoint. iVideoGPT answers 2/96 changed-start
+                trials correctly under the first curriculum and 96/96 under the second.
+              </dd>
+            </dl>
+            <p class="files">
+              <a href="../case/gate-curriculum-scores.csv">Trial counts by seed and curriculum</a
+              ><a href="../case/gate-24-predictions.csv">Gate 24 predictions</a
+              ><a href="../evidence/#transfer">Curriculum notes</a>
+            </p>
+          </section>
+          <section id="extensions">
+            <h2>Reading the supporting studies</h2>
+            <dl class="setup">
+              <dt>Reusing one bit</dt>
+              <dd>
+                Two possible collision rules determine a set of symbolic answers. The Pythia-12B adapters are
+                held fixed. An external Bayesian decoder either carries the posterior after an answer or
+                starts over for each question. The first protocol measures a joint code; the second sums
+                scores for decisions made before feedback. This illustration uses different data and a
+                different decoder from the two-exit curriculum.
+              </dd>
+              <dt>Real footage</dt>
+              <dd>
+                Robot sorting checks how demonstration effects change when the most recent destination is held
+                fixed. The matched comparison has 30 pairs in nine layouts. HO-Cap compares actual and
+                alternative motion continuations on 36 windows from 12 videos of nine people. Each study has
+                its own score and independent sampling unit.
+              </dd>
+              <dt>Kitchen state changes</dt>
+              <dd>
+                EPIC-KITCHENS action intervals matched to independently labelled EPIC-STATES frames give 108
+                events from 16 participants. Frozen iVideoGPT and SmolLM2 score the same 16 lossy visual codes
+                of a final frame, given an earlier frame. Report changes in bits per visual code. The initial
+                comparison fixes development reference clips. An expanded, post hoc comparison uses 105 events
+                and 2,836 overlapping query–reference pairs. Weight participants equally and resample people
+                in both roles.
+              </dd>
+              <dt>Scale and geometry</dt>
+              <dd>
+                The atlas varies parameter count, resolution, clip duration or visual input within specific
+                coding setups. Compare points within the same series. The 64 full-RGB DAVIS videos have a
+                different source denominator from the short grayscale blocks.
+              </dd>
+            </dl>
+            <p class="files">
+              <a href="../evidence/reuse.csv">Rule reuse by question count</a
+              ><a href="../evidence/#field">Real-footage controls</a
+              ><a href="../evidence/#kitchen">Kitchen protocol and results</a
+              ><a href="../evidence/kitchen-state-controls.csv">Kitchen contrasts (CSV)</a
+              ><a href="../atlas/">Scale and modality atlas</a>
+            </p>
+          </section>
+          <section id="registry">
+            <h2>Comparing a new result</h2>
+            <p>
+              The register identifies which observations can share a comparison. It was assembled
+              retrospectively from the archived experiments; it documents the original designs and their
+              differences.
+            </p>
+            <p>
+              For the headline history test, the reference design is the archived 558 sequences, their first
+              five events and both native and menu scores. For a follow-up, identify each changed field.
+            </p>
+            <p>
+              <strong>Recomputation.</strong> Retain the archived source IDs or seeds, split, input transform,
+              model checkpoint, target and candidate menu, intervention, scoring rule, denominator and
+              grouping. Report the reference value and the recomputed value side by side.
+            </p>
+            <p>
+              <strong>Replication on fresh sources.</strong> Keep those definitions fixed, declare the new
+              independent source groups before scoring, and report the fresh estimate alongside the original.
+            </p>
+            <p>
+              <strong>Extension.</strong> Record a separate entry when the data-generating task, observation
+              interface, target, intervention or scoring unit changes. Fill in the same columns for a proposed
+              run before collecting scores. A reanalysis that uses the same saved predictions should identify
+              its parent experiment.
+            </p>
+            <p class="files"><a href="./experiments.csv">Download the experiment register (CSV)</a></p>
+          </section>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
